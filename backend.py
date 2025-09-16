@@ -1,13 +1,19 @@
-import threading
+import threading # runs background job (fetches articles in every certain period)
 from typing import List, Optional
-from datetime import datetime
+from datetime import datetime # timestamp for when article is fetched
+import os # reads environment variables (ADMIN_TOKEN, DB_PATH)
 
-import feedparser
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
-from sqlalchemy import (Column, Integer, String, Text, DateTime,
-                        create_engine, UniqueConstraint)
-from sqlalchemy.orm import declarative_base, sessionmaker
+import feedparser # parses RSS feeds
+from fastapi import FastAPI, HTTPException, Query, Header, status # main framework to build REST APIs
+from pydantic import BaseModel # defines schemas for input/output JSON
+from sqlalchemy import (
+    Column, Integer, String, Text, DateTime,
+    create_engine, UniqueConstraint
+) # Object Relational Mapper (ORM) for SQLite database
+from sqlalchemy.orm import declarative_base, sessionmaker 
+
+
+
 
 # -----------------------------
 # Settings
